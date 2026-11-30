@@ -57,6 +57,41 @@ Keep the terminal window open while you use the app. Press **Ctrl+C** in it to s
 - **Try it without data:** `python3 start.py --demo` (Windows: `py start.py --demo`) uses a made-up network. It's kept separate from your real data.
 - **Port 8765 already in use:** `python3 start.py --port 8800`.
 
+## Optional: keep it running on a Mac
+
+By default the app runs only while the terminal window is open. If you'd rather have it always on, so you can bookmark http://127.0.0.1:8765, you can have macOS start it at login. This is optional and not part of the app.
+
+Run `python3 start.py` once first, then press Ctrl+C. Then, in a terminal inside the app's folder:
+
+```bash
+cat > ~/Library/LaunchAgents/com.networkbrain.plist <<PLIST
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.networkbrain</string>
+  <key>WorkingDirectory</key><string>$(pwd)</string>
+  <key>ProgramArguments</key><array>
+    <string>$(pwd)/.venv/bin/python</string><string>-m</string><string>uvicorn</string><string>nb.api:app</string>
+    <string>--host</string><string>127.0.0.1</string><string>--port</string><string>8765</string>
+  </array>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+</dict></plist>
+PLIST
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.networkbrain.plist
+```
+
+Now it starts on its own whenever you log in. To load a newer export, drop it into `exports` and run `python3 start.py` as usual. It loads the data and opens the app that's already running.
+
+To turn it off:
+
+```bash
+launchctl bootout gui/$(id -u)/com.networkbrain
+rm ~/Library/LaunchAgents/com.networkbrain.plist
+```
+
+If you move the app's folder, turn it off and set it up again.
+
 ## Optional: smarter search with Claude
 
 The app works fully offline. With an [Anthropic API key](https://console.anthropic.com/), search understands more ways of asking, and companies and job titles get better labels.

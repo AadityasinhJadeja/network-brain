@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   api, Changes, CompanyPeople, CompanyRow, Insight, Insights, JobInfo, JobResponse, KV, longDate, SearchResponse, Settings, Stats, Status, warmthColor,
 } from "./api";
@@ -23,6 +23,8 @@ export function SearchPage({ onOpen, status }: { onOpen: Open; status: Status | 
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const [hint, setHint] = useState(0);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const clear = () => { setQ(""); setRes(null); setErr(""); inputRef.current?.focus(); };
 
   useEffect(() => {
     if (q) return;
@@ -46,7 +48,9 @@ export function SearchPage({ onOpen, status }: { onOpen: Open; status: Status | 
       <div className="ask">
         <h1>Who in my network can help with this?</h1>
         <form className="askbar" onSubmit={(e) => { e.preventDefault(); if (q.trim()) run(q); }}>
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Try "${EXAMPLES[hint]}"`} aria-label="Search your network" autoFocus />
+          <input ref={inputRef} value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Try "${EXAMPLES[hint]}"`}
+            aria-label="Search your network" autoFocus onKeyDown={(e) => { if (e.key === "Escape") clear(); }} />
+          {(res || q) && <button type="button" className="btn ghost" onClick={clear}>New search</button>}
           <button className="btn" disabled={busy || !q.trim()}>{busy ? "Searching" : "Search"}</button>
         </form>
         {!res && (

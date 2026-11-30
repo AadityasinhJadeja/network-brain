@@ -4,9 +4,7 @@ Search your LinkedIn network in plain English, privately, on your own computer.
 
 Before you cold message a stranger, check who you already know.
 
-<!-- Screenshot goes here once docs/screenshot.png is added (take it with: python3 start.py --demo)
-![Network Brain](docs/screenshot.png)
--->
+![Network Brain searching a made-up network](docs/screenshot.png)
 
 ```text
 who do I know at Google
@@ -39,7 +37,7 @@ It sets everything up and opens [http://127.0.0.1:8765](http://127.0.0.1:8765). 
 
 No data yet? `python3 start.py --demo` opens a made-up network to try it.
 
-New to the terminal? Follow the [step-by-step setup guide](docs/setup.md).
+New to the terminal, or want it always on in the background on a Mac? See the [setup guide](docs/setup.md).
 
 ## Private by design
 

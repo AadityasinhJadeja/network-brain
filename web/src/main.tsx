@@ -21,6 +21,8 @@ function App() {
   const [status, setStatus] = useState<Status | null>(null);
   const [statusErr, setStatusErr] = useState("");
   const [open, setOpen] = useState<{ id: number; job?: JobInfo | null } | null>(null);
+  const [fresh, setFresh] = useState(0);  // bump to reset the search page
+  const go = (k: Tab) => { if (k === "search") setFresh((n) => n + 1); setTab(k); };
 
   const loadStatus = useCallback(() => {
     api.status().then(setStatus).catch(() => setStatusErr("The app is not running. Start it again with: python3 start.py (on Windows: py start.py)"));
@@ -38,10 +40,10 @@ function App() {
   return (
     <div className="shell">
       <header className="topbar">
-        <div className="brand"><span className="brand-mark" aria-hidden />Network Brain</div>
+        <button className="brand" onClick={() => go("search")} aria-label="Network Brain, new search"><span className="brand-mark" aria-hidden />Network Brain</button>
         <nav className="nav" aria-label="Sections">
           {TABS.map(([k, label]) => (
-            <button key={k} aria-current={tab === k ? "page" : undefined} onClick={() => setTab(k)}>{label}</button>
+            <button key={k} aria-current={tab === k ? "page" : undefined} onClick={() => go(k)}>{label}</button>
           ))}
         </nav>
         {status?.ready && <span className="asof">Export of {longDate(status.export_date)}</span>}
@@ -55,7 +57,7 @@ function App() {
         </div>
       )}
       <main>
-        {tab === "search" && <SearchPage onOpen={onOpen} status={status} />}
+        {tab === "search" && <SearchPage key={fresh} onOpen={onOpen} status={status} />}
         {tab === "job" && <JobPage onOpen={onOpen} />}
         {tab === "companies" && <CompaniesPage onOpen={onOpen} />}
         {tab === "changes" && <ChangesPage onOpen={onOpen} />}

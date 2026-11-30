@@ -197,12 +197,6 @@ def main() -> None:
     if args.test:
         sys.exit(subprocess.run([str(py), "-m", "pytest", "-q", "tests"], cwd=ROOT).returncode)
 
-    if already_running():
-        say(f"Network Brain is already running at {URL}")
-        if not args.no_browser:
-            webbrowser.open(URL)
-        return
-
     setup_web(npm)
     env = dict(os.environ)
     if args.demo:  # keep the demo apart from your real data
@@ -211,6 +205,12 @@ def main() -> None:
     else:
         env["NB_DB_PATH"] = str(DATA / "network.db")
     load_data(py, find_export(args.demo), env, args.demo)
+
+    if already_running():  # e.g. kept running in the background: new data is loaded above, so just open it
+        say(f"Network Brain is already running at {URL}")
+        if not args.no_browser:
+            webbrowser.open(URL)
+        return
 
     threading.Thread(target=open_when_ready, args=(not args.no_browser,), daemon=True).start()
     try:

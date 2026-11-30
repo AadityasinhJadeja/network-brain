@@ -39,6 +39,7 @@ a { color: var(--focus); }
   border-bottom: 1px solid var(--line);
 }
 .brand { white-space: nowrap; display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; letter-spacing: -0.01em; }
+button.brand { background: none; border: 0; cursor: pointer; color: inherit; font-family: inherit; }
 .brand-mark { width: 22px; height: 22px; border-radius: 50%;
   background: radial-gradient(circle at 50% 50%, var(--ink) 0 27%, transparent 28%), conic-gradient(from 200deg, var(--cold), var(--warm), var(--hot), var(--cold)); }
 .nav { display: flex; gap: 4px; flex-wrap: wrap; }
