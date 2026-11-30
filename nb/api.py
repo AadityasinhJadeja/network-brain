@@ -111,7 +111,7 @@ def api_draft(body: DraftIn):
 @app.post("/api/job")
 def api_job(body: JobIn):
     if not (body.text or body.company):
-        raise HTTPException(400, "Paste a job URL or description, or type a company.")
+        raise HTTPException(400, "Paste a job description, or type a company.")
     return job_match(db(), job_text=body.text, company=body.company, title=body.title,
                      include_colleagues=body.include_colleagues)
 

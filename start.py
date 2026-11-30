@@ -67,11 +67,11 @@ def check_node() -> str:
         fail("Node.js is not installed. Get the LTS version from https://nodejs.org/ and run this again.")
     version = subprocess.run([node, "--version"], capture_output=True, text=True).stdout.strip().lstrip("v")
     try:
-        major = int(version.split(".")[0])
+        major, minor = (int(x) for x in version.split(".")[:2])
     except ValueError:
-        major = 0
-    if major < 20:
-        fail(f"Network Brain needs Node.js 20 or newer. You have {version or 'an unknown version'}. "
+        major, minor = 0, 0
+    if (major, minor) < (20, 19) or (major == 21) or (major == 22 and minor < 12):
+        fail(f"Network Brain needs Node.js 20.19 or newer. You have {version or 'an unknown version'}. "
              "Get the LTS version from https://nodejs.org/")
     return npm
 

@@ -63,7 +63,7 @@ Without a key, everything runs on built-in rules, fully offline. The key is only
 - `exports/`, `data/`, `settings.json`, `.env`, `*.csv` and `*.zip` are all in `.gitignore`, so a fork or pull request can't accidentally include your data.
 - All database queries use parameters, never string building from your input.
 
-If you find a security problem, please open an issue without including any personal data.
+Found a security problem? See [SECURITY.md](../SECURITY.md).
 
 ## Code layout
 

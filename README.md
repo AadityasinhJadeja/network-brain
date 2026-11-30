@@ -22,7 +22,7 @@ Every result shows how well you actually know the person, based on your real mes
 
 **1. Get your data.** On LinkedIn: **Me → Settings & Privacy → Data privacy → Get a copy of your data**. Pick the full archive. It arrives by email within 48 hours.
 
-**2. Install [Python](https://www.python.org/downloads/) (3.11+) and [Node.js](https://nodejs.org/) (LTS).** On Windows, tick "Add python.exe to PATH".
+**2. Install [Python](https://www.python.org/downloads/) (3.11+) and [Node.js](https://nodejs.org/) (the LTS version).** On Windows, tick "Add python.exe to PATH".
 
 **3. Download this app** (green **Code** button → **Download ZIP**, or `git clone`), and drop the LinkedIn zip into its `exports` folder.
 

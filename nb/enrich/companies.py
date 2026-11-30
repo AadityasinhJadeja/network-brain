@@ -157,7 +157,7 @@ def enrich_company_names(con: sqlite3.Connection, names: list[str], use_llm: boo
     cached = {r["raw_key"] for r in con.execute("SELECT raw_key FROM company_cache")}
     kb = load_seed_kb()
     todo_llm: list[str] = []
-    counts = {"cached": 0, "seed-kb": 0, "claude": 0, "rules": 0}
+    counts = {"cached": 0, "seed": 0, "claude": 0, "rules": 0}
     now = datetime.now().isoformat(timespec="seconds")
     seen: set[str] = set()
     for raw in names:
@@ -169,8 +169,8 @@ def enrich_company_names(con: sqlite3.Connection, names: list[str], use_llm: boo
             counts["cached"] += 1
             continue
         if key in kb:
-            _put(con, key, raw, kb[key], "seed-kb", now)
-            counts["seed-kb"] += 1
+            _put(con, key, raw, kb[key], "seed", now)
+            counts["seed"] += 1
         elif use_llm:
             todo_llm.append(raw)
         else:
@@ -203,7 +203,7 @@ if __name__ == "__main__":
     from ..db import connect
 
     ap = argparse.ArgumentParser()
-    ap.add_argument("--llm", action="store_true", help="use Claude for names not in the seed KB")
+    ap.add_argument("--llm", action="store_true", help="use Claude for names not in the seed list")
     args = ap.parse_args()
     con = connect()
     names = [r["company_raw"] for r in con.execute("SELECT DISTINCT company_raw FROM people WHERE company_raw != ''")]

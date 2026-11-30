@@ -108,7 +108,7 @@ You pay Anthropic for what you use. See [what gets sent](how-it-works.md#what-le
 | --- | --- |
 | `python3: command not found` (Mac) | Install Python from python.org, then open a new Terminal window. |
 | `py is not recognized` (Windows) | Reinstall Python and tick **Add python.exe to PATH**. Then open a new PowerShell window. |
-| `Node.js is not installed` | Install the LTS version from nodejs.org, then open a new terminal window. |
+| `Node.js is not installed` or `needs Node.js 20.19` | Install the LTS version from nodejs.org, then open a new terminal window. |
 | `No LinkedIn export found` | Put the zip in the `exports` folder. Its name must start with `Basic_LinkedInDataExport_` or `Complete_LinkedInDataExport_`. |
 | `Your export doesn't include companies and titles` | Your export was made after Dec 20, 2026. Name search and warmth still work. |
 
@@ -116,7 +116,7 @@ Still stuck? Paste this into Claude or ChatGPT, with your error at the bottom. D
 
 ```text
 I'm trying to run Network Brain, an open-source app that runs on my own computer and lets me
-search my LinkedIn data export in plain English. It needs Python 3.11+ and Node.js 20+.
+search my LinkedIn data export in plain English. It needs Python 3.11+ and Node.js 20.19+.
 I put my LinkedIn export zip in the "exports" folder and ran "python3 start.py" (Mac) or
 "py start.py" (Windows). The script creates a .venv folder, installs Python packages from
 requirements.txt, runs npm install and builds the web app in the "web" folder, loads my
