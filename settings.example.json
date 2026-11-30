@@ -1,0 +1,40 @@
+{
+  "me": {
+    "name": "",
+    "url": "",
+    "headline": "",
+    "current_title": "",
+    "current_employer": "",
+    "schools": [],
+    "past_employers": [],
+    "about_me": ""
+  },
+  "warmth": {
+    "two_way_thread": 30,
+    "volume_max": 15,
+    "volume_cap_messages": 60,
+    "recency_90d": 20,
+    "recency_1y": 12,
+    "recency_2y": 6,
+    "they_initiated": 10,
+    "endorsed_me": 10,
+    "shared_background": 10,
+    "new_connection": 5
+  },
+  "ranking": {
+    "relevance_weight": 0.6,
+    "warmth_weight": 0.4,
+    "result_limit": 50
+  },
+  "models": {
+    "claude": "claude-opus-5-5",
+    "ollama": "llama3.1"
+  },
+  "privacy": {
+    "allow_claude_for_drafts": false,
+    "mcp_include_thread_summary": false
+  },
+  "planner": {
+    "use_llm_when_available": true
+  }
+}

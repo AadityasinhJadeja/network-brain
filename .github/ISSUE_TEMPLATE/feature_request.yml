@@ -1,0 +1,17 @@
+name: Feature idea
+description: Suggest something that would make Network Brain more useful
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes:
+      label: What would you like to do?
+      description: Describe the problem or the search you wish worked.
+      placeholder: I want to find people who...
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Any idea how it could work?
+  - type: markdown
+    attributes:
+      value: Network Brain stays local-only and never touches LinkedIn's website, so ideas need to work with the data export alone.

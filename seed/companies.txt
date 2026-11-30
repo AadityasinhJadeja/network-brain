@@ -1,0 +1,167 @@
+# A small, generic list of well-known companies so company search works offline.
+# Anything not listed here is classified on your own computer (by name rules, or by Claude if you add a key).
+#
+# Format: raw name|canonical name|parent|industry|sub-industry|flags|size
+#   industry: SW HW HC FIN CONS EDU RET MFG ENE AUTO MED TEL GOV NPO AERO RE LOG STAFF HOSP OTH
+#   flags: h = healthcare, a = AI company, b = big tech
+#   size: S startup, M mid, L large, X unknown, I individual
+#
+# Big tech
+Google|Google|Alphabet|SW|Search and cloud|b|L
+Alphabet|Alphabet||SW|Internet conglomerate|b|L
+Google DeepMind|Google DeepMind|Alphabet|SW|AI research lab|ab|L
+YouTube|YouTube|Alphabet|MED|Video platform|b|L
+Waymo|Waymo|Alphabet|AUTO|Autonomous driving|a|L
+Amazon|Amazon||RET|E-commerce and cloud|b|L
+Amazon Web Services|Amazon Web Services|Amazon|SW|Cloud computing|b|L
+AWS|Amazon Web Services|Amazon|SW|Cloud computing|b|L
+Microsoft|Microsoft||SW|Software and cloud|b|L
+LinkedIn|LinkedIn|Microsoft|SW|Professional network|b|L
+GitHub|GitHub|Microsoft|SW|Developer tools|b|L
+Apple|Apple||HW|Consumer electronics|b|L
+Meta|Meta||SW|Social media|b|L
+Facebook|Meta||SW|Social media|b|L
+Instagram|Instagram|Meta|SW|Social media|b|L
+WhatsApp|WhatsApp|Meta|SW|Messaging|b|L
+NVIDIA|NVIDIA||HW|AI chips|ab|L
+Netflix|Netflix||MED|Streaming|b|L
+Oracle|Oracle||SW|Enterprise software|b|L
+Uber|Uber||LOG|Ride sharing|b|L
+ByteDance|ByteDance||SW|Social media|b|L
+TikTok|TikTok|ByteDance|SW|Social media|b|L
+# Software and internet
+Salesforce|Salesforce||SW|CRM software||L
+Adobe|Adobe||SW|Creative software||L
+IBM|IBM||CONS|IT services and software||L
+Intel|Intel||HW|Semiconductors||L
+AMD|AMD||HW|Semiconductors||L
+Qualcomm|Qualcomm||HW|Semiconductors||L
+Cisco|Cisco||TEL|Networking||L
+SAP|SAP||SW|Enterprise software||L
+ServiceNow|ServiceNow||SW|Enterprise software||L
+Workday|Workday||SW|HR software||L
+Intuit|Intuit||SW|Financial software||L
+Airbnb|Airbnb||HOSP|Travel marketplace||L
+Spotify|Spotify||MED|Music streaming||L
+Shopify|Shopify||SW|E-commerce software||L
+Stripe|Stripe||FIN|Payments||M
+PayPal|PayPal||FIN|Payments||L
+Snowflake|Snowflake||SW|Data cloud||L
+Databricks|Databricks||SW|Data and AI platform|a|M
+Atlassian|Atlassian||SW|Developer tools||L
+Dropbox|Dropbox||SW|Cloud storage||M
+Zoom|Zoom||SW|Video meetings||M
+Slack|Slack|Salesforce|SW|Workplace messaging||M
+DoorDash|DoorDash||LOG|Delivery||L
+Lyft|Lyft||LOG|Ride sharing||M
+Pinterest|Pinterest||SW|Social media||M
+Reddit|Reddit||SW|Social media||M
+Tesla|Tesla||AUTO|Electric vehicles||L
+SpaceX|SpaceX||AERO|Space launch||L
+# AI labs
+OpenAI|OpenAI||SW|AI research lab|a|M
+Anthropic|Anthropic||SW|AI research lab|a|M
+Hugging Face|Hugging Face||SW|AI platform|a|S
+Scale AI|Scale AI||SW|AI data|a|M
+Cohere|Cohere||SW|AI models|a|S
+Mistral AI|Mistral AI||SW|AI models|a|S
+# Consulting and IT services
+McKinsey & Company|McKinsey & Company||CONS|Management consulting||L
+Boston Consulting Group|Boston Consulting Group||CONS|Management consulting||L
+BCG|Boston Consulting Group||CONS|Management consulting||L
+Bain & Company|Bain & Company||CONS|Management consulting||L
+Deloitte|Deloitte||CONS|Professional services||L
+PwC|PwC||CONS|Professional services||L
+EY|EY||CONS|Professional services||L
+KPMG|KPMG||CONS|Professional services||L
+Accenture|Accenture||CONS|IT services and consulting||L
+Capgemini|Capgemini||CONS|IT services||L
+Infosys|Infosys||CONS|IT services||L
+Tata Consultancy Services|Tata Consultancy Services|Tata Group|CONS|IT services||L
+TCS|Tata Consultancy Services|Tata Group|CONS|IT services||L
+Wipro|Wipro||CONS|IT services||L
+Cognizant|Cognizant||CONS|IT services||L
+# Banks and finance
+JPMorgan Chase|JPMorgan Chase||FIN|Banking||L
+JPMorgan Chase & Co.|JPMorgan Chase||FIN|Banking||L
+J.P. Morgan|JPMorgan Chase||FIN|Banking||L
+Goldman Sachs|Goldman Sachs||FIN|Investment banking||L
+Morgan Stanley|Morgan Stanley||FIN|Investment banking||L
+Bank of America|Bank of America||FIN|Banking||L
+Wells Fargo|Wells Fargo||FIN|Banking||L
+Citi|Citi||FIN|Banking||L
+Citibank|Citi||FIN|Banking||L
+Capital One|Capital One||FIN|Banking||L
+American Express|American Express||FIN|Payments||L
+Visa|Visa||FIN|Payments||L
+Mastercard|Mastercard||FIN|Payments||L
+BlackRock|BlackRock||FIN|Asset management||L
+Fidelity Investments|Fidelity Investments||FIN|Asset management||L
+Charles Schwab|Charles Schwab||FIN|Brokerage||L
+HSBC|HSBC||FIN|Banking||L
+Barclays|Barclays||FIN|Banking||L
+# Healthcare and life sciences
+UnitedHealth Group|UnitedHealth Group||HC|Health insurance|h|L
+Optum|Optum|UnitedHealth Group|HC|Health services|h|L
+CVS Health|CVS Health||HC|Pharmacy and insurance|h|L
+Aetna|Aetna|CVS Health|HC|Health insurance|h|L
+Elevance Health|Elevance Health||HC|Health insurance|h|L
+Cigna|Cigna||HC|Health insurance|h|L
+Kaiser Permanente|Kaiser Permanente||HC|Health system|h|L
+Mayo Clinic|Mayo Clinic||HC|Health system|h|L
+Cleveland Clinic|Cleveland Clinic||HC|Health system|h|L
+HCA Healthcare|HCA Healthcare||HC|Hospitals|h|L
+Pfizer|Pfizer||HC|Pharmaceuticals|h|L
+Johnson & Johnson|Johnson & Johnson||HC|Pharma and medtech|h|L
+Merck|Merck||HC|Pharmaceuticals|h|L
+AbbVie|AbbVie||HC|Pharmaceuticals|h|L
+Eli Lilly|Eli Lilly||HC|Pharmaceuticals|h|L
+Novartis|Novartis||HC|Pharmaceuticals|h|L
+Roche|Roche||HC|Pharmaceuticals|h|L
+Genentech|Genentech|Roche|HC|Biotech|h|L
+AstraZeneca|AstraZeneca||HC|Pharmaceuticals|h|L
+Amgen|Amgen||HC|Biotech|h|L
+Gilead Sciences|Gilead Sciences||HC|Biotech|h|L
+Moderna|Moderna||HC|Biotech|h|L
+Medtronic|Medtronic||HC|Medical devices|h|L
+Abbott|Abbott||HC|Medical devices|h|L
+GE HealthCare|GE HealthCare||HC|Medical devices|h|L
+Thermo Fisher Scientific|Thermo Fisher Scientific||HC|Life science tools|h|L
+Illumina|Illumina||HC|Genomics|h|L
+Epic|Epic Systems||HC|Health IT|h|L
+Epic Systems|Epic Systems||HC|Health IT|h|L
+Quest Diagnostics|Quest Diagnostics||HC|Diagnostics|h|L
+# Retail and consumer
+Walmart|Walmart||RET|Retail||L
+Target|Target||RET|Retail||L
+Costco|Costco||RET|Retail||L
+Nike|Nike||RET|Apparel||L
+Procter & Gamble|Procter & Gamble||RET|Consumer goods||L
+PepsiCo|PepsiCo||RET|Food and beverage||L
+The Coca-Cola Company|The Coca-Cola Company||RET|Food and beverage||L
+Starbucks|Starbucks||RET|Restaurants||L
+# Industrial, energy, aerospace, telecom, media
+Boeing|Boeing||AERO|Aircraft||L
+Lockheed Martin|Lockheed Martin||AERO|Defense||L
+General Electric|General Electric||MFG|Industrial||L
+Siemens|Siemens||MFG|Industrial||L
+Ford|Ford||AUTO|Automotive||L
+General Motors|General Motors||AUTO|Automotive||L
+Toyota|Toyota||AUTO|Automotive||L
+ExxonMobil|ExxonMobil||ENE|Oil and gas||L
+Chevron|Chevron||ENE|Oil and gas||L
+AT&T|AT&T||TEL|Telecom||L
+Verizon|Verizon||TEL|Telecom||L
+T-Mobile|T-Mobile||TEL|Telecom||L
+The Walt Disney Company|The Walt Disney Company||MED|Entertainment||L
+Disney|The Walt Disney Company||MED|Entertainment||L
+FedEx|FedEx||LOG|Logistics||L
+UPS|UPS||LOG|Logistics||L
+# Staffing
+Robert Half|Robert Half||STAFF|Staffing||L
+Randstad|Randstad||STAFF|Staffing||L
+# Common non-company entries
+Self-employed|Self-employed||OTH|||I
+Freelance|Self-employed||OTH|||I
+Stealth Startup|Stealth Startup||SW|||S
+Confidential|Confidential||OTH|||X

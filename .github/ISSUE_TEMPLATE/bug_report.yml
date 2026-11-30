@@ -1,0 +1,25 @@
+name: Bug report
+description: Something isn't working
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "**Please don't paste names, messages or anything else from your `exports` or `data` folders.** The error message is enough."
+  - type: textarea
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Error message
+      render: text
+  - type: input
+    attributes:
+      label: Computer
+      placeholder: Mac (macOS 15) / Windows 11
+  - type: input
+    attributes:
+      label: Python and Node versions
+      placeholder: Python 3.13, Node 22

@@ -1,0 +1,3 @@
+From,To,Sent At,Message,Direction,inviterProfileUrl,inviteeProfileUrl
+Nina Petrova,Alex Sample,"10/06/26, 9:14 AM","Hi Alex, loved your talk on health data. Would be great to connect.",INCOMING,https://www.linkedin.com/in/nb-example-nina-petrova,https://www.linkedin.com/in/nb-example-alex-sample
+Alex Sample,Olivia Brown,"09/12/26, 4:02 PM",,OUTGOING,https://www.linkedin.com/in/nb-example-alex-sample,https://www.linkedin.com/in/nb-example-olivia-brown

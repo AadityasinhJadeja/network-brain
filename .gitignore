@@ -1,0 +1,25 @@
+# Your data. Never commit it.
+exports/*
+!exports/README.md
+data/
+*.db
+*.db-wal
+*.db-shm
+*.csv
+*.zip
+settings.json
+.env
+
+# Build and tooling
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+web/node_modules/
+web/dist/
+web/tsconfig.tsbuildinfo
+*.log
+.DS_Store
+
+# The made-up example export is safe to commit (everyone in it is fictional).
+!examples/fake_export/**/*.csv
